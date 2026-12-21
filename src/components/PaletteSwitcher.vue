@@ -8,13 +8,14 @@ import { ref, watch } from 'vue'
 import '../styles/palettes.css'
 
 const palettes = [
-  { id: 'zand', name: 'Zand', colors: ['#f7f2e0', '#bf897f', '#3a3d3a'] },
-  { id: 'oceaan-licht', name: 'Oceaan licht', colors: ['#88bac8', '#edf5f7', '#333a57'] },
   { id: 'oceaan-donker', name: 'Oceaan donker', colors: ['#333a57', '#336063', '#88bac8'] },
   { id: 'roze-licht', name: 'Roze licht', colors: ['#eedbd8', '#d9b0aa', '#392d37'] },
   { id: 'roze-donker', name: 'Roze donker', colors: ['#392d37', '#864a56', '#d9b0aa'] },
 ]
 
+// Shown when nothing (or a palette that no longer exists) was chosen.
+// index.html sets the same value on <html>, so there is no flash on load.
+const DEFAULT = 'roze-licht'
 const STORAGE_KEY = 'vgu-palet'
 const known = (id: string | null) => palettes.some((palette) => palette.id === id)
 
@@ -28,14 +29,13 @@ function initial(): string {
   } catch {
     // storage unavailable — fall through to the default
   }
-  return 'zand'
+  return DEFAULT
 }
 
 const current = ref(initial())
 
 function apply(id: string) {
-  if (id === 'zand') delete document.documentElement.dataset.palette
-  else document.documentElement.dataset.palette = id
+  document.documentElement.dataset.palette = id
 }
 
 apply(current.value)

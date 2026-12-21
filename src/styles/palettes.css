@@ -3,32 +3,11 @@
    Remove this file together with components/PaletteSwitcher.vue once a
    palette is chosen (and move the winner's values into main.css).
 
-   Neither alternative contains a light colour, so each comes in two
-   versions: "licht" puts the page on its lightest colour (Oceaan) or a pale
-   tint of it (Roze), "donker" puts the page on one of its dark colours.
+   "Roze licht" puts the page on a light tint of Petal Pink; the two
+   "donker" palettes put it on one of their dark colours.
 ------------------------------------------------------------------ */
 
 /* Oceaan: #88BAC8 · #4D869B · #336063 · #333A57 · #422C47 */
-:root[data-palette='oceaan-licht'] {
-  --c-bg: #88bac8;
-  --c-text: #333a57;
-  /* mid-tone background: keep secondary text close to full strength */
-  --c-text-muted: color-mix(in srgb, var(--c-text) 93%, var(--c-bg));
-  --c-label: #333a57;
-  --c-line: #4d869b;
-  --c-accent: #336063;
-  --c-tagline: #422c47;
-  --c-panel: #edf5f7; /* pale tint of #88BAC8 */
-  --c-panel-text: #333a57;
-  --c-btn-bg: #333a57;
-  --c-btn-text: #edf5f7;
-  --c-btn-hover: #422c47;
-  --c-close-bg: #422c47;
-  --c-close-text: #edf5f7;
-  --c-close-title: #88bac8;
-  --c-close-accent: #4d869b;
-}
-
 :root[data-palette='oceaan-donker'] {
   color-scheme: dark;
   --c-bg: #333a57;

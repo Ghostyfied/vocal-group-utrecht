@@ -34,7 +34,7 @@ All texts, links and agenda items live in one file: [`src/content/site.ts`](src/
 
 One calm pattern throughout: every section is a label and heading on the left and its content on the right, under a hairline. Headings are set in Instrument Serif, text in Instrument Sans.
 
-Colours are defined by role (`--c-bg`, `--c-text`, `--c-panel`, …) at the top of `src/styles/main.css`. The default palette:
+Colours are defined by role (`--c-bg`, `--c-text`, `--c-panel`, …) at the top of `src/styles/main.css`. The base palette there ("Zand", currently overridden by the try-out palettes below):
 
 | Colour | Hex | Used for |
 | --- | --- | --- |
@@ -48,9 +48,9 @@ Salmon and Olive are mid-tones: on Pearl they are only legible at large sizes, w
 
 ### Palette switcher (try-out only)
 
-The floating control in the bottom-right corner switches between the default palette and four alternatives, to compare them live. The choice is remembered in the browser, and `?palet=<id>` in the link opens the site in that palette (`zand`, `oceaan-licht`, `oceaan-donker`, `roze-licht`, `roze-donker`).
+The floating control in the bottom-right corner switches between three candidate palettes, to compare them live. The choice is remembered in the browser, and `?palet=<id>` in the link opens the site in that palette (`oceaan-donker`, `roze-licht`, `roze-donker`). Without a choice the site opens in `roze-licht`, set on `<html>` in `index.html`.
 
-Once a palette is chosen: move its values from `src/styles/palettes.css` into the `:root` block of `main.css`, delete `palettes.css` and `src/components/PaletteSwitcher.vue`, and remove the two `PaletteSwitcher` lines from `App.vue`.
+Once a palette is chosen: move its values from `src/styles/palettes.css` into the `:root` block of `main.css`, delete `palettes.css` and `src/components/PaletteSwitcher.vue`, remove the two `PaletteSwitcher` lines from `App.vue`, and drop `data-palette` from `index.html`.
 
 ## Structure
 
