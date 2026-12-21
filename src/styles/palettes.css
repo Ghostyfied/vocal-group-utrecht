@@ -4,19 +4,21 @@
    palette is chosen (and move the winner's values into main.css).
 
    Neither alternative contains a light colour, so each comes in two
-   versions: "licht" uses a pale tint of its lightest colour as the page
-   background, "donker" puts the page on one of its dark colours.
+   versions: "licht" puts the page on its lightest colour (Oceaan) or a pale
+   tint of it (Roze), "donker" puts the page on one of its dark colours.
 ------------------------------------------------------------------ */
 
 /* Oceaan: #88BAC8 · #4D869B · #336063 · #333A57 · #422C47 */
 :root[data-palette='oceaan-licht'] {
-  --c-bg: #edf5f7; /* pale tint of #88BAC8 */
+  --c-bg: #88bac8;
   --c-text: #333a57;
-  --c-label: #336063;
-  --c-line: #b9d5de;
-  --c-accent: #4d869b;
-  --c-tagline: #336063;
-  --c-panel: #88bac8;
+  /* mid-tone background: keep secondary text close to full strength */
+  --c-text-muted: color-mix(in srgb, var(--c-text) 93%, var(--c-bg));
+  --c-label: #333a57;
+  --c-line: #4d869b;
+  --c-accent: #336063;
+  --c-tagline: #422c47;
+  --c-panel: #edf5f7; /* pale tint of #88BAC8 */
   --c-panel-text: #333a57;
   --c-btn-bg: #333a57;
   --c-btn-text: #edf5f7;
