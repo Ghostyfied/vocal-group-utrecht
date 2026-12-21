@@ -4,19 +4,21 @@ import { site } from '../content/site'
 import { useActiveSection } from '../composables/useActiveSection'
 import SocialIcon from './SocialIcon.vue'
 
-const scrolled = ref(false)
+const header = ref<HTMLElement>()
+const stuck = ref(false)
 const menuOpen = ref(false)
 const active = useActiveSection(site.nav.map((item) => item.id))
 
+// "Stuck" once the header has reached the top of the viewport and content scrolls beneath it.
 function onScroll() {
-  scrolled.value = window.scrollY > 24
+  stuck.value = window.scrollY > (header.value?.offsetTop ?? 0)
 }
 
 function onKeydown(event: KeyboardEvent) {
   if (event.key === 'Escape') menuOpen.value = false
 }
 
-const desktop = window.matchMedia('(min-width: 62rem)')
+const desktop = window.matchMedia('(min-width: 56rem)')
 function onBreakpoint() {
   if (desktop.matches) menuOpen.value = false
 }
@@ -39,11 +41,10 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <header class="header" :class="{ 'is-scrolled': scrolled, 'is-open': menuOpen, 'on-dark': !scrolled && !menuOpen }">
+  <header ref="header" class="header" :class="{ 'is-stuck': stuck, 'is-open': menuOpen }">
     <div class="container header__bar">
       <a class="brand" href="#top" :aria-label="`${site.name} — naar boven`" @click="menuOpen = false">
-        <span class="light" aria-hidden="true" />
-        <span class="brand__name">{{ site.name }}</span>
+        {{ site.name }}
       </a>
 
       <nav class="nav" aria-label="Hoofdnavigatie">
@@ -77,7 +78,7 @@ onBeforeUnmount(() => {
       <div v-if="menuOpen" id="mobiel-menu" class="mobile-menu">
         <nav class="container mobile-menu__inner" aria-label="Mobiele navigatie">
           <ul class="mobile-menu__list">
-            <li v-for="(item, index) in site.nav" :key="item.id" :style="{ '--i': index }">
+            <li v-for="item in site.nav" :key="item.id">
               <a :href="`#${item.id}`" @click="menuOpen = false">{{ item.label }}</a>
             </li>
           </ul>
@@ -97,20 +98,26 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .header {
-  position: fixed;
-  inset: 0 0 auto;
+  position: sticky;
+  top: 0;
   z-index: 100;
-  transition:
-    background-color 0.4s ease,
-    border-color 0.4s ease;
+  background: var(--c-bg);
   border-bottom: 1px solid transparent;
+  transition: border-color 0.3s ease;
 }
 
-.header.is-scrolled:not(.is-open) {
-  background: color-mix(in srgb, var(--c-bg) 80%, transparent);
-  -webkit-backdrop-filter: blur(16px) saturate(1.4);
-  backdrop-filter: blur(16px) saturate(1.4);
+.header.is-stuck:not(.is-open) {
+  background: color-mix(in srgb, var(--c-bg) 86%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
   border-bottom-color: var(--c-line);
+}
+
+/* While the menu is open the header covers the screen, so it must not be
+   offset by the notice bar above it. */
+.header.is-open {
+  position: fixed;
+  inset: 0 0 auto;
 }
 
 .header__bar {
@@ -124,13 +131,10 @@ onBeforeUnmount(() => {
 }
 
 .brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75rem;
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.125rem;
-  letter-spacing: -0.02em;
+  font-size: 1.625rem;
+  line-height: 1;
+  letter-spacing: -0.01em;
 }
 
 .nav {
@@ -140,28 +144,18 @@ onBeforeUnmount(() => {
 .nav__list {
   display: flex;
   align-items: center;
-  gap: clamp(1.25rem, 2.4vw, 2.25rem);
+  gap: clamp(1.25rem, 2.6vw, 2.25rem);
 }
 
 .nav__link {
-  position: relative;
-  padding-block: 0.5rem;
+  padding-block: 0.4rem;
   font-size: 0.95rem;
   font-weight: 500;
   color: var(--c-text-muted);
-  transition: color 0.25s ease;
-}
-
-.nav__link::after {
-  content: '';
-  position: absolute;
-  inset: auto 0 0;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--c-accent-bright);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.45s var(--ease-out);
+  background: linear-gradient(var(--c-accent), var(--c-accent)) 0 100% / 0 2px no-repeat;
+  transition:
+    color 0.25s ease,
+    background-size 0.4s var(--ease-out);
 }
 
 .nav__link:hover,
@@ -169,8 +163,8 @@ onBeforeUnmount(() => {
   color: var(--c-text);
 }
 
-.nav__link.is-active::after {
-  transform: scaleX(1);
+.nav__link.is-active {
+  background-size: 100% 2px;
 }
 
 /* Mobile toggle */
@@ -179,26 +173,24 @@ onBeforeUnmount(() => {
   place-items: center;
   width: 2.75rem;
   height: 2.75rem;
-  margin-right: -0.5rem;
-  border-radius: 50%;
+  margin-right: -0.6rem;
 }
 
 .menu-toggle__bars {
   position: relative;
   width: 1.5rem;
-  height: 0.625rem;
+  height: 0.5rem;
 }
 
 .menu-toggle__bars span {
   position: absolute;
   left: 0;
   width: 100%;
-  height: 2px;
-  border-radius: 2px;
+  height: 1.5px;
   background: currentColor;
   transition:
-    transform 0.45s var(--ease-out),
-    top 0.45s var(--ease-out);
+    transform 0.4s var(--ease-out),
+    top 0.4s var(--ease-out);
 }
 
 .menu-toggle__bars span:first-child {
@@ -206,11 +198,11 @@ onBeforeUnmount(() => {
 }
 
 .menu-toggle__bars span:last-child {
-  top: calc(100% - 2px);
+  top: calc(100% - 1.5px);
 }
 
 .is-open .menu-toggle__bars span {
-  top: calc(50% - 1px);
+  top: calc(50% - 0.75px);
 }
 
 .is-open .menu-toggle__bars span:first-child {
@@ -236,29 +228,22 @@ onBeforeUnmount(() => {
   justify-content: space-between;
   gap: 3rem;
   min-height: 100%;
-  padding-top: calc(var(--header-height) + 2rem);
+  padding-top: calc(var(--header-height) + 1.5rem);
   padding-bottom: 2.5rem;
 }
 
 .mobile-menu__list a {
   display: block;
-  padding-block: 0.4rem;
+  padding-block: 0.35rem;
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(2.25rem, 11vw, 3.5rem);
+  font-size: clamp(2.5rem, 11vw, 3.5rem);
   line-height: 1.1;
-  letter-spacing: -0.03em;
-}
-
-.mobile-menu__list li {
-  animation: menu-item 0.7s var(--ease-out) both;
-  animation-delay: calc(var(--i) * 55ms + 80ms);
 }
 
 .mobile-menu__socials {
   display: flex;
   flex-wrap: wrap;
-  gap: 1.5rem;
+  gap: 0.5rem 1.5rem;
   padding-top: 1.5rem;
   border-top: 1px solid var(--c-line);
   color: var(--c-text-muted);
@@ -271,16 +256,9 @@ onBeforeUnmount(() => {
   min-height: 2.75rem;
 }
 
-@keyframes menu-item {
-  from {
-    opacity: 0;
-    transform: translateY(1.25rem);
-  }
-}
-
 .menu-enter-active,
 .menu-leave-active {
-  transition: opacity 0.3s ease;
+  transition: opacity 0.25s ease;
 }
 
 .menu-enter-from,
@@ -288,7 +266,7 @@ onBeforeUnmount(() => {
   opacity: 0;
 }
 
-@media (min-width: 62rem) {
+@media (min-width: 56rem) {
   .nav {
     display: block;
   }

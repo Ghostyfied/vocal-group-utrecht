@@ -1,114 +1,115 @@
 <script setup lang="ts">
 import { mailto, site } from '../content/site'
 import SocialIcon from './SocialIcon.vue'
-import lights1100 from '../assets/images/lights-1100.webp'
-import lights1920 from '../assets/images/lights-1920.webp'
 
 const { contact } = site
+const year = new Date().getFullYear()
 </script>
 
 <template>
-  <section id="contact" class="contact on-dark">
-    <div class="contact__media" aria-hidden="true">
-      <img
-        :src="lights1100"
-        :srcset="`${lights1100} 1100w, ${lights1920} 1920w`"
-        sizes="100vw"
-        width="1920"
-        height="819"
-        loading="lazy"
-        decoding="async"
-        alt=""
-      />
+  <footer id="contact" class="contact on-dark">
+    <div class="container">
+      <div v-reveal class="contact__grid">
+        <header class="split__head">
+          <p class="label">{{ contact.label }}</p>
+          <h2 class="contact__title">{{ contact.title }}</h2>
+        </header>
+
+        <div>
+          <p class="prose">{{ contact.text }}</p>
+          <a class="contact__mail" :href="mailto()">{{ site.email }}</a>
+          <ul class="contact__socials">
+            <li v-for="social in site.socials" :key="social.name">
+              <a :href="social.url" target="_blank" rel="noopener">
+                <SocialIcon :name="social.name" />
+                {{ social.name }}
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="contact__legal">
+        <span>© {{ year }} {{ site.name }}</span>
+        <a href="#top">Terug naar boven ↑</a>
+      </p>
     </div>
-
-    <div class="container contact__content">
-      <p v-reveal class="eyebrow"><span class="light" aria-hidden="true" />{{ contact.eyebrow }}</p>
-      <h2 v-reveal="60" class="contact__title">{{ contact.title }}</h2>
-      <p v-reveal="120" class="prose contact__text">{{ contact.text }}</p>
-
-      <a v-reveal="180" class="contact__mail" :href="mailto()">{{ site.email }}</a>
-
-      <ul v-reveal="240" class="contact__socials">
-        <li v-for="social in site.socials" :key="social.name">
-          <a class="btn btn--ghost" :href="social.url" target="_blank" rel="noopener">
-            <SocialIcon :name="social.name" />
-            {{ social.name }}
-          </a>
-        </li>
-      </ul>
-    </div>
-  </section>
+  </footer>
 </template>
 
 <style scoped>
 .contact {
-  position: relative;
-  padding-top: clamp(14rem, 34vw, 30rem);
-  padding-bottom: clamp(4rem, 8vw, 7rem);
-  border-radius: var(--sheet-radius) var(--sheet-radius) 0 0;
-  background: var(--c-bg);
-  overflow: hidden;
-  isolation: isolate;
+  padding-top: var(--section-space);
+  padding-bottom: clamp(1.5rem, 3vw, 2.25rem);
 }
 
-.contact__media {
-  position: absolute;
-  inset: 0 0 auto;
-  z-index: -1;
-}
-
-.contact__media img {
-  width: 100%;
-  min-height: 20rem;
-  object-fit: cover;
-}
-
-/* Fade the photo into the page on both ends. */
-.contact__media::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to bottom, var(--c-bg) 0%, transparent 22%, transparent 55%, var(--c-bg) 100%);
+.contact__grid {
+  display: grid;
+  gap: 1.75rem;
 }
 
 .contact__title {
-  margin-top: 1.25rem;
-  font-size: clamp(2.75rem, 9vw, 7.5rem);
-  font-weight: 800;
-  line-height: 0.9;
-  letter-spacing: -0.045em;
-}
-
-.contact__text {
-  margin-top: 1.75rem;
+  font-size: clamp(2.75rem, 6vw, 4.75rem);
+  line-height: 1;
+  color: var(--c-salmon);
 }
 
 .contact__mail {
   display: inline-block;
-  margin-top: 2.25rem;
-  padding-bottom: 0.2rem;
+  margin-top: 1.75rem;
+  padding-bottom: 0.15rem;
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(1.25rem, 3.6vw, 2.5rem);
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
   line-height: 1.2;
-  letter-spacing: -0.02em;
   overflow-wrap: anywhere;
-  background: linear-gradient(var(--c-accent-bright), var(--c-accent-bright)) 0 100% / 100% 2px no-repeat;
-  transition:
-    color 0.3s ease,
-    background-size 0.5s var(--ease-out);
+  background: linear-gradient(var(--c-accent), var(--c-accent)) 0 100% / 100% 2px no-repeat;
+  transition: background-size 0.3s var(--ease-out);
 }
 
 .contact__mail:hover {
-  color: var(--c-accent-bright);
-  background-size: 35% 2px;
+  background-size: 100% 0.4em;
 }
 
 .contact__socials {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 2.25rem;
+  gap: 0.25rem 1.75rem;
+  margin-top: 1.5rem;
+}
+
+.contact__socials a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  color: var(--c-text-muted);
+  transition: color 0.25s ease;
+}
+
+.contact__socials a:hover {
+  color: var(--c-text);
+}
+
+.contact__legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  margin-top: var(--section-space);
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--c-line);
+  font-size: var(--fs-small);
+  color: var(--c-text-muted);
+}
+
+.contact__legal a:hover {
+  color: var(--c-text);
+}
+
+@media (min-width: 56rem) {
+  .contact__grid {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: clamp(2.5rem, 6vw, 6rem);
+  }
 }
 </style>

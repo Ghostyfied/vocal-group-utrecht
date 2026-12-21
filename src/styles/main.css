@@ -1,68 +1,60 @@
 /* ------------------------------------------------------------------
    Design tokens
-   Palette lifted from the stage photos: burgundy and red wardrobe, warm
-   tungsten light, black stage.
 
-   Light theme (default): warm paper with the photo sections as dark
-   "stage" islands. Dark theme: the whole page is the stage.
+   Five-colour palette. Roles follow from contrast:
+   - Pearl           page background
+   - Dark Pewter     all text and buttons; background of the closing block
+   - Soft Sandstone  the one tinted panel ("Zing mee"), the notice bar, hairlines
+   - Salmon Pink     warm accent: underlines, active states, the closing heading
+   - Olive Slate     cool accent: the tagline, labels and dates
+   Salmon and Olive are mid-tones and not readable as small text on
+   Pearl, so small labels use a slightly deeper olive.
 ------------------------------------------------------------------ */
 :root {
   color-scheme: light;
 
-  --c-bg: #f7f0e6;
-  --c-bg-raised: #fffaf2;
-  --c-bg-sunken: #efe5d7;
-  --c-line: rgb(36 20 22 / 0.13);
-  --c-line-strong: rgb(36 20 22 / 0.3);
-  --c-text: #241416;
-  --c-text-muted: #6b5a56;
-  --c-accent: #c8302b; /* fills — --c-on-accent text on top passes AA */
-  --c-accent-hover: #ae2621;
-  --c-accent-bright: #b3261f; /* accent-coloured text and lines on the page background */
-  --c-on-accent: #f7f0e6;
-  --c-burgundy: #4a141c;
-  --c-glow: #c8302b;
+  --c-pearl: #f7f2e0;
+  --c-sandstone: #dac2b2;
+  --c-salmon: #bf897f;
+  --c-olive: #707b6d;
+  --c-pewter: #3a3d3a;
 
-  --font-display: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif;
+  --c-bg: var(--c-pearl);
+  --c-panel: var(--c-sandstone);
+  --c-text: var(--c-pewter);
+  --c-text-muted: #5c605a;
+  --c-label: #586256; /* Olive, deepened for small text */
+  --c-line: var(--c-sandstone);
+  --c-accent: var(--c-salmon);
+
+  --font-display: 'Instrument Serif', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
   --font-body: 'Instrument Sans Variable', 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  --fs-display: clamp(3.4rem, 10.5vw, 9rem);
-  --fs-h2: clamp(2.1rem, 5.2vw, 4.25rem);
-  --fs-h3: clamp(1.3rem, 2.2vw, 1.75rem);
-  --fs-lead: clamp(1.15rem, 1.7vw, 1.45rem);
+  --fs-display: clamp(3.25rem, 9vw, 7rem);
+  --fs-h2: clamp(2.1rem, 3.8vw, 3.25rem);
+  --fs-h3: 1.75rem;
+  --fs-lead: clamp(1.15rem, 1.5vw, 1.3rem);
   --fs-body: 1.0625rem;
   --fs-small: 0.875rem;
 
   --gutter: clamp(1.25rem, 4vw, 3.5rem);
-  --max-width: 82rem;
-  --section-space: clamp(5rem, 11vw, 10rem);
-  --header-height: 4.5rem;
-  --radius: 1.25rem;
-  --radius-small: 0.75rem;
-  --sheet-radius: clamp(1.5rem, 3vw, 2.5rem);
+  --max-width: 76rem;
+  --section-space: clamp(4rem, 9vw, 7.5rem);
+  --header-height: 4.25rem;
+  --radius: 0.75rem;
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Dark values: the whole page in the dark theme, and — in either theme —
-   any section marked .on-dark (hero, contact, footer, the "zing mee" panel). */
-:root[data-theme='dark'],
+/* The closing block (contact + footer) is set on Dark Pewter. */
 .on-dark {
-  color-scheme: dark;
+  --c-bg: var(--c-pewter);
+  --c-text: var(--c-pearl);
+  --c-text-muted: #c2bfb2;
+  --c-label: #c2bfb2;
+  --c-line: rgb(247 242 224 / 0.18);
 
-  --c-bg: #0c0909;
-  --c-bg-raised: #171112;
-  --c-bg-sunken: #080606;
-  --c-line: rgb(244 236 226 / 0.13);
-  --c-line-strong: rgb(244 236 226 / 0.28);
-  --c-text: #f4ece2;
-  --c-text-muted: #b5a89e;
-  --c-accent-hover: #dd3d36;
-  --c-accent-bright: #f0604f;
-  --c-glow: #f7c873;
-}
-
-.on-dark {
+  background: var(--c-bg);
   color: var(--c-text);
 }
 
@@ -86,9 +78,6 @@ body {
   margin: 0;
   background: var(--c-bg);
   color: var(--c-text);
-  transition:
-    background-color 0.4s ease,
-    color 0.4s ease;
   font-family: var(--font-body);
   font-size: var(--fs-body);
   line-height: 1.65;
@@ -124,9 +113,9 @@ h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.03em;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
   text-wrap: balance;
 }
 
@@ -155,18 +144,18 @@ button {
 }
 
 ::selection {
-  background: var(--c-accent);
-  color: var(--c-on-accent);
+  background: var(--c-salmon);
+  color: var(--c-pewter);
 }
 
 :focus-visible {
-  outline: 2px solid var(--c-glow);
+  outline: 2px solid currentColor;
   outline-offset: 3px;
   border-radius: 4px;
 }
 
 /* ------------------------------------------------------------------
-   Layout helpers
+   Layout
 ------------------------------------------------------------------ */
 .container {
   width: 100%;
@@ -176,7 +165,27 @@ button {
 }
 
 .section {
-  padding-block: var(--section-space);
+  padding-bottom: var(--section-space);
+}
+
+/* Every section uses the same two-column pattern: a label and heading on
+   the left, the content on the right, under a hairline. */
+.split {
+  display: grid;
+  gap: 1.75rem;
+  padding-top: clamp(1.75rem, 3vw, 2.5rem);
+  border-top: 1px solid var(--c-line);
+}
+
+.split__head > * + * {
+  margin-top: 1rem;
+}
+
+@media (min-width: 56rem) {
+  .split {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: clamp(2.5rem, 6vw, 6rem);
+  }
 }
 
 .visually-hidden {
@@ -198,8 +207,8 @@ button {
   z-index: 200;
   padding: 0.75rem 1.1rem;
   border-radius: 999px;
-  background: var(--c-text);
-  color: var(--c-bg);
+  background: var(--c-pewter);
+  color: var(--c-pearl);
   font-weight: 600;
   transform: translateY(-200%);
 }
@@ -211,46 +220,28 @@ button {
 /* ------------------------------------------------------------------
    Shared pieces
 ------------------------------------------------------------------ */
-
-/* The "light": a small glowing dot, echoing the lights the group holds
-   up on stage. Used as the marker in front of every section label. */
-.light {
-  display: inline-block;
-  flex: none;
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  background: var(--c-glow);
-  box-shadow:
-    0 0 0.5rem 0.1rem color-mix(in srgb, var(--c-glow) 75%, transparent),
-    0 0 1.6rem 0.4rem color-mix(in srgb, var(--c-glow) 30%, transparent);
-}
-
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75rem;
-  font-size: var(--fs-small);
+.label {
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  line-height: 1.4;
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--c-text-muted);
+  color: var(--c-label);
 }
 
 .section-title {
   font-size: var(--fs-h2);
-  margin-top: 1.25rem;
 }
 
 .lead {
   font-size: var(--fs-lead);
-  line-height: 1.45;
-  color: var(--c-text);
+  line-height: 1.5;
 }
 
 .prose {
+  max-width: 40rem;
   color: var(--c-text-muted);
-  max-width: 38rem;
 }
 
 .prose > * + * {
@@ -262,83 +253,60 @@ button {
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
-  min-height: 3.25rem;
-  padding: 0.85rem 1.6rem;
-  border: 1px solid transparent;
+  min-height: 3rem;
+  padding: 0.75rem 1.5rem;
   border-radius: 999px;
+  background: var(--c-text);
+  color: var(--c-bg);
   font-weight: 600;
   font-size: 1rem;
   line-height: 1.2;
   white-space: nowrap;
-  transition:
-    background-color 0.25s ease,
-    border-color 0.25s ease,
-    color 0.25s ease,
-    transform 0.4s var(--ease-out);
+  transition: background-color 0.25s ease;
 }
 
-.btn:active {
-  transform: scale(0.97);
+.btn:hover {
+  background: var(--c-label);
 }
 
-.btn--primary {
-  background: var(--c-accent);
-  color: var(--c-on-accent);
+.on-dark .btn:hover {
+  background: var(--c-sandstone);
 }
 
-.btn--primary:hover {
-  background: var(--c-accent-hover);
-}
-
-.btn--ghost {
-  border-color: var(--c-line-strong);
-  background: color-mix(in srgb, var(--c-bg) 35%, transparent);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-}
-
-.btn--ghost:hover {
-  border-color: var(--c-text);
-  background: var(--c-text);
-  color: var(--c-bg);
-}
-
-.btn--light {
-  background: var(--c-text);
-  color: var(--c-bg);
-}
-
-.btn--light:hover {
-  background: #fff;
-}
-
-.btn .arrow {
+.btn .arrow,
+.text-link .arrow {
   transition: transform 0.4s var(--ease-out);
 }
 
-.btn:hover .arrow {
-  transform: translateX(4px);
+.btn:hover .arrow,
+.text-link:hover .arrow {
+  transform: translateX(3px);
 }
 
+/* Quiet link: salmon underline that thickens on hover. */
 .text-link {
-  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
-  padding-bottom: 2px;
-  transition: color 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 0.15rem;
+  font-weight: 600;
+  background: linear-gradient(var(--c-accent), var(--c-accent)) 0 100% / 100% 2px no-repeat;
+  transition: background-size 0.3s var(--ease-out);
 }
 
 .text-link:hover {
-  color: var(--c-accent-bright);
+  background-size: 100% 0.45em;
 }
 
 /* ------------------------------------------------------------------
-   Scroll reveal (v-reveal directive)
+   Scroll reveal (v-reveal directive) — a single soft fade per block
 ------------------------------------------------------------------ */
 .reveal {
   opacity: 0;
-  transform: translateY(1.75rem);
+  transform: translateY(0.75rem);
   transition:
-    opacity 0.9s var(--ease-out) var(--reveal-delay, 0ms),
-    transform 0.9s var(--ease-out) var(--reveal-delay, 0ms);
+    opacity 0.8s var(--ease-out) var(--reveal-delay, 0ms),
+    transform 0.8s var(--ease-out) var(--reveal-delay, 0ms);
 }
 
 .reveal.is-visible {

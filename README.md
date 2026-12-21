@@ -24,15 +24,27 @@ npm run build
 
 All texts, links and agenda items live in one file: [`src/content/site.ts`](src/content/site.ts). The components only handle layout.
 
-- **Agenda** — add an entry to `agenda.items` with a `date` in `YYYY-MM-DD` form. Shows are sorted automatically and move to "Eerder" by themselves once the date has passed. Remove the entries marked `placeholder: true` when real dates are in.
-- **Vacancy** ("Gezocht: lage bas") — edit `vacancy.voice`, or set `vacancy.open` to `false` once the spot is filled: the call-out in the hero disappears and "Zing mee" switches to the general text in `join.closed`.
+- **Agenda** — add an entry to `agenda.items` with a `date` in `YYYY-MM-DD` form. Shows are sorted automatically and move to "Eerder" by themselves once the date has passed. Remove the entry marked `placeholder: true` when real dates are in.
+- **Vacancy** ("Gezocht: lage bas") — edit `vacancy.notice`, or set `vacancy.open` to `false` once the spot is filled: the notice bar at the top disappears and "Zing mee" switches to the general text in `join.closed`.
 - **Video** — set `video.youtubeId` to the part after `youtu.be/` in the link. The player only connects to YouTube once the visitor presses play.
-- **Conductor portrait** — import an image and set `conductor.photo`; until then a monogram tile is shown.
+- **Conductor portrait** — import an image and set `conductor.photo`; it then appears next to the text.
 - **Photos** — optimised WebP files in `src/assets/images/`, referenced from the section components.
 
-## Colour themes
+## Design
 
-The site ships with a light theme (default) and a dark one. Visitors can switch in the footer; `?thema=donker` or `?thema=licht` in the URL selects one directly, which is handy for sharing a specific version. Both are defined as colour tokens at the top of `src/styles/main.css`. The hero, the "Zing mee" panel, the contact section and the footer are dark in both themes (class `on-dark`), because the stage photos are.
+One calm pattern throughout: every section is a label and heading on the left and its content on the right, under a hairline. Headings are set in Instrument Serif, text in Instrument Sans.
+
+The five palette colours are defined at the top of `src/styles/main.css`, with their roles:
+
+| Colour | Hex | Used for |
+| --- | --- | --- |
+| Pearl | `#F7F2E0` | page background |
+| Dark Pewter | `#3A3D3A` | text, buttons, the closing contact block |
+| Soft Sandstone | `#DAC2B2` | the "Zing mee" panel, notice bar, hairlines |
+| Salmon Pink | `#BF897F` | underlines, active menu item, closing heading |
+| Olive Slate | `#707B6D` | tagline, labels, dates |
+
+Salmon and Olive are mid-tones: on Pearl they are only legible at large sizes, which is why body text and buttons use Dark Pewter.
 
 ## Structure
 
@@ -42,7 +54,7 @@ src/
   components/           one component per page section
   styles/main.css       design tokens (colours, type, spacing) and shared styles
   directives/reveal.ts  v-reveal scroll animation
-  composables/          active-section tracking for the navigation, theme switch
+  composables/          active-section tracking for the navigation
 ```
 
 ## Deployment

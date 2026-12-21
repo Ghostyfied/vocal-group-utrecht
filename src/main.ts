@@ -1,5 +1,6 @@
 import { createApp } from 'vue'
-import '@fontsource-variable/bricolage-grotesque'
+import '@fontsource/instrument-serif/400.css'
+import '@fontsource/instrument-serif/400-italic.css'
 import '@fontsource-variable/instrument-sans'
 import './styles/main.css'
 import App from './App.vue'
