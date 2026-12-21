@@ -52,7 +52,7 @@
    Soft Blush #B17575 · Vintage Rose #864A56 · Mulberry Wine #663444 ·
    Twilight Mauve #422C38 · Smoky Plum #392D37 · Petal Pink #D9B0AA */
 :root[data-palette='roze-licht'] {
-  --c-bg: #f5e8e5; /* pale tint of Petal Pink */
+  --c-bg: #eedbd8; /* light tint of Petal Pink */
   --c-text: #392d37;
   --c-label: #663444;
   --c-line: #d9b0aa;

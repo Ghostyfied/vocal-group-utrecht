@@ -11,7 +11,7 @@ const palettes = [
   { id: 'zand', name: 'Zand', colors: ['#f7f2e0', '#bf897f', '#3a3d3a'] },
   { id: 'oceaan-licht', name: 'Oceaan licht', colors: ['#88bac8', '#edf5f7', '#333a57'] },
   { id: 'oceaan-donker', name: 'Oceaan donker', colors: ['#333a57', '#336063', '#88bac8'] },
-  { id: 'roze-licht', name: 'Roze licht', colors: ['#f5e8e5', '#d9b0aa', '#392d37'] },
+  { id: 'roze-licht', name: 'Roze licht', colors: ['#eedbd8', '#d9b0aa', '#392d37'] },
   { id: 'roze-donker', name: 'Roze donker', colors: ['#392d37', '#864a56', '#d9b0aa'] },
 ]
 
