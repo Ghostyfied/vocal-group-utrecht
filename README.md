@@ -34,7 +34,7 @@ All texts, links and agenda items live in one file: [`src/content/site.ts`](src/
 
 One calm pattern throughout: every section is a label and heading on the left and its content on the right, under a hairline. Headings are set in Instrument Serif, text in Instrument Sans.
 
-The five palette colours are defined at the top of `src/styles/main.css`, with their roles:
+Colours are defined by role (`--c-bg`, `--c-text`, `--c-panel`, …) at the top of `src/styles/main.css`. The default palette:
 
 | Colour | Hex | Used for |
 | --- | --- | --- |
@@ -45,6 +45,12 @@ The five palette colours are defined at the top of `src/styles/main.css`, with t
 | Olive Slate | `#707B6D` | tagline, labels, dates |
 
 Salmon and Olive are mid-tones: on Pearl they are only legible at large sizes, which is why body text and buttons use Dark Pewter.
+
+### Palette switcher (try-out only)
+
+The floating control in the bottom-right corner switches between the default palette and four alternatives, to compare them live. The choice is remembered in the browser, and `?palet=<id>` in the link opens the site in that palette (`zand`, `oceaan-licht`, `oceaan-donker`, `roze-licht`, `roze-donker`).
+
+Once a palette is chosen: move its values from `src/styles/palettes.css` into the `:root` block of `main.css`, delete `palettes.css` and `src/components/PaletteSwitcher.vue`, and remove the two `PaletteSwitcher` lines from `App.vue`.
 
 ## Structure
 

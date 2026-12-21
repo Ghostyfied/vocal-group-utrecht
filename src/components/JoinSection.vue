@@ -37,8 +37,12 @@ const variant = computed(() => (vacancy.open ? join.open : join.closed))
   padding: clamp(1.75rem, 5vw, 4rem);
   border-radius: var(--radius);
   background: var(--c-panel);
-  --c-text-muted: var(--c-text);
-  --c-label: var(--c-text);
+  color: var(--c-panel-text);
+  --c-text-muted: var(--c-panel-text);
+  --c-label: var(--c-panel-text);
+  --c-btn-bg: var(--c-panel-text);
+  --c-btn-text: var(--c-panel);
+  --c-btn-hover: color-mix(in srgb, var(--c-panel-text) 82%, var(--c-panel));
 }
 
 .join__text {

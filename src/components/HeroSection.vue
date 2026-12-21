@@ -68,7 +68,7 @@ const { hero } = site
   font-style: italic;
   font-size: clamp(1.5rem, 2.6vw, 2.125rem);
   line-height: 1.2;
-  color: var(--c-olive);
+  color: var(--c-tagline);
 }
 
 .hero__actions {

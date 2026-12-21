@@ -51,7 +51,7 @@ const year = new Date().getFullYear()
 .contact__title {
   font-size: clamp(2.75rem, 6vw, 4.75rem);
   line-height: 1;
-  color: var(--c-salmon);
+  color: var(--c-close-title);
 }
 
 .contact__mail {

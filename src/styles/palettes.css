@@ -1,0 +1,87 @@
+/* ------------------------------------------------------------------
+   TRY-OUT ONLY — alternative palettes for the palette switcher.
+   Remove this file together with components/PaletteSwitcher.vue once a
+   palette is chosen (and move the winner's values into main.css).
+
+   Neither alternative contains a light colour, so each comes in two
+   versions: "licht" uses a pale tint of its lightest colour as the page
+   background, "donker" puts the page on one of its dark colours.
+------------------------------------------------------------------ */
+
+/* Oceaan: #88BAC8 · #4D869B · #336063 · #333A57 · #422C47 */
+:root[data-palette='oceaan-licht'] {
+  --c-bg: #edf5f7; /* pale tint of #88BAC8 */
+  --c-text: #333a57;
+  --c-label: #336063;
+  --c-line: #b9d5de;
+  --c-accent: #4d869b;
+  --c-tagline: #336063;
+  --c-panel: #88bac8;
+  --c-panel-text: #333a57;
+  --c-btn-bg: #333a57;
+  --c-btn-text: #edf5f7;
+  --c-btn-hover: #422c47;
+  --c-close-bg: #422c47;
+  --c-close-text: #edf5f7;
+  --c-close-title: #88bac8;
+  --c-close-accent: #4d869b;
+}
+
+:root[data-palette='oceaan-donker'] {
+  color-scheme: dark;
+  --c-bg: #333a57;
+  --c-text: #e6f0f3; /* pale tint of #88BAC8 */
+  --c-label: #88bac8;
+  --c-line: rgb(136 186 200 / 0.3);
+  --c-accent: #88bac8;
+  --c-tagline: #88bac8;
+  --c-panel: #336063;
+  --c-panel-text: #e6f0f3;
+  --c-btn-bg: #88bac8;
+  --c-btn-text: #333a57;
+  --c-btn-hover: #e6f0f3;
+  --c-close-bg: #422c47;
+  --c-close-text: #e6f0f3;
+  --c-close-title: #88bac8;
+  --c-close-accent: #4d869b;
+}
+
+/* Roze — hex values estimated from the swatch image:
+   Soft Blush #B17575 · Vintage Rose #864A56 · Mulberry Wine #663444 ·
+   Twilight Mauve #422C38 · Smoky Plum #392D37 · Petal Pink #D9B0AA */
+:root[data-palette='roze-licht'] {
+  --c-bg: #f5e8e5; /* pale tint of Petal Pink */
+  --c-text: #392d37;
+  --c-label: #663444;
+  --c-line: #d9b0aa;
+  --c-accent: #b17575;
+  --c-tagline: #864a56;
+  --c-panel: #d9b0aa;
+  --c-panel-text: #392d37;
+  --c-btn-bg: #392d37;
+  --c-btn-text: #f5e8e5;
+  --c-btn-hover: #663444;
+  --c-close-bg: #422c38;
+  --c-close-text: #f5e8e5;
+  --c-close-title: #d9b0aa;
+  --c-close-accent: #b17575;
+}
+
+:root[data-palette='roze-donker'] {
+  color-scheme: dark;
+  --c-bg: #392d37;
+  --c-text: #f3e2df; /* pale tint of Petal Pink */
+  --c-label: #d9b0aa;
+  --c-line: rgb(217 176 170 / 0.28);
+  --c-accent: #b17575;
+  --c-tagline: #d9b0aa;
+  --c-panel: #864a56;
+  --c-panel-text: #f3e2df;
+  --c-btn-bg: #d9b0aa;
+  --c-btn-text: #392d37;
+  --c-btn-hover: #f3e2df;
+  --c-close-bg: #663444;
+  --c-close-text: #f3e2df;
+  --c-close-title: #f3e2df;
+  --c-close-accent: #d9b0aa;
+}

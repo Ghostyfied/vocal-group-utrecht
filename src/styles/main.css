@@ -1,31 +1,35 @@
 /* ------------------------------------------------------------------
    Design tokens
 
-   Five-colour palette. Roles follow from contrast:
-   - Pearl           page background
-   - Dark Pewter     all text and buttons; background of the closing block
-   - Soft Sandstone  the one tinted panel ("Zing mee"), the notice bar, hairlines
-   - Salmon Pink     warm accent: underlines, active states, the closing heading
-   - Olive Slate     cool accent: the tagline, labels and dates
-   Salmon and Olive are mid-tones and not readable as small text on
-   Pearl, so small labels use a slightly deeper olive.
+   Colours are named by role, so a palette is one block of values.
+   This is the default palette ("Zand"): Pearl, Dark Pewter, Soft
+   Sandstone, Salmon Pink, Olive Slate. The try-out alternatives live
+   in palettes.css.
 ------------------------------------------------------------------ */
 :root {
   color-scheme: light;
 
-  --c-pearl: #f7f2e0;
-  --c-sandstone: #dac2b2;
-  --c-salmon: #bf897f;
-  --c-olive: #707b6d;
-  --c-pewter: #3a3d3a;
+  --c-bg: #f7f2e0; /* Pearl */
+  --c-text: #3a3d3a; /* Dark Pewter */
+  --c-label: #586256; /* small labels — Olive, deepened to stay legible */
+  --c-line: #dac2b2; /* Soft Sandstone */
+  --c-accent: #bf897f; /* Salmon Pink — underlines, active states */
+  --c-tagline: #707b6d; /* Olive Slate — large accent text: tagline, dates */
 
-  --c-bg: var(--c-pearl);
-  --c-panel: var(--c-sandstone);
-  --c-text: var(--c-pewter);
-  --c-text-muted: #5c605a;
-  --c-label: #586256; /* Olive, deepened for small text */
-  --c-line: var(--c-sandstone);
-  --c-accent: var(--c-salmon);
+  --c-panel: #dac2b2; /* the "Zing mee" panel and the notice bar */
+  --c-panel-text: #3a3d3a;
+
+  --c-btn-bg: #3a3d3a;
+  --c-btn-text: #f7f2e0;
+  --c-btn-hover: #586256;
+
+  /* closing block: contact + footer */
+  --c-close-bg: #3a3d3a;
+  --c-close-text: #f7f2e0;
+  --c-close-title: #bf897f;
+  --c-close-accent: #bf897f;
+
+  --c-text-muted: color-mix(in srgb, var(--c-text) 80%, var(--c-bg));
 
   --font-display: 'Instrument Serif', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
   --font-body: 'Instrument Sans Variable', 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -46,13 +50,14 @@
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* The closing block (contact + footer) is set on Dark Pewter. */
+/* The closing block (contact + footer) swaps to its own set of colours. */
 .on-dark {
-  --c-bg: var(--c-pewter);
-  --c-text: var(--c-pearl);
-  --c-text-muted: #c2bfb2;
-  --c-label: #c2bfb2;
-  --c-line: rgb(247 242 224 / 0.18);
+  --c-bg: var(--c-close-bg);
+  --c-text: var(--c-close-text);
+  --c-accent: var(--c-close-accent);
+  --c-text-muted: color-mix(in srgb, var(--c-text) 74%, var(--c-bg));
+  --c-label: var(--c-text-muted);
+  --c-line: color-mix(in srgb, var(--c-text) 20%, transparent);
 
   background: var(--c-bg);
   color: var(--c-text);
@@ -144,8 +149,8 @@ button {
 }
 
 ::selection {
-  background: var(--c-salmon);
-  color: var(--c-pewter);
+  background: var(--c-text);
+  color: var(--c-bg);
 }
 
 :focus-visible {
@@ -207,8 +212,8 @@ button {
   z-index: 200;
   padding: 0.75rem 1.1rem;
   border-radius: 999px;
-  background: var(--c-pewter);
-  color: var(--c-pearl);
+  background: var(--c-btn-bg);
+  color: var(--c-btn-text);
   font-weight: 600;
   transform: translateY(-200%);
 }
@@ -256,8 +261,8 @@ button {
   min-height: 3rem;
   padding: 0.75rem 1.5rem;
   border-radius: 999px;
-  background: var(--c-text);
-  color: var(--c-bg);
+  background: var(--c-btn-bg);
+  color: var(--c-btn-text);
   font-weight: 600;
   font-size: 1rem;
   line-height: 1.2;
@@ -266,11 +271,7 @@ button {
 }
 
 .btn:hover {
-  background: var(--c-label);
-}
-
-.on-dark .btn:hover {
-  background: var(--c-sandstone);
+  background: var(--c-btn-hover);
 }
 
 .btn .arrow,

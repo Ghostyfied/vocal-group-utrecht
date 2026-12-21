@@ -24,6 +24,7 @@ const { vacancy } = site
   gap: 0.15rem 1rem;
   padding: 0.55rem var(--gutter);
   background: var(--c-panel);
+  color: var(--c-panel-text);
   font-size: var(--fs-small);
   line-height: 1.4;
 }

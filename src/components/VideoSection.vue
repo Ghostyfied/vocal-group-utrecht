@@ -68,7 +68,7 @@ const embedUrl = computed(
   aspect-ratio: 16 / 9;
   border-radius: var(--radius);
   overflow: hidden;
-  background: var(--c-pewter);
+  background: var(--c-close-bg);
 }
 
 .player__frame,
@@ -90,7 +90,7 @@ const embedUrl = computed(
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgb(58 61 58 / 0.65) 0%, rgb(58 61 58 / 0) 40%);
+  background: linear-gradient(to top, rgb(20 20 20 / 0.6) 0%, rgb(20 20 20 / 0) 40%);
 }
 
 .player__play {
@@ -103,8 +103,8 @@ const embedUrl = computed(
   width: clamp(3.5rem, 7vw, 4.5rem);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: var(--c-pearl);
-  color: var(--c-pewter);
+  background: #fff;
+  color: #222;
   translate: -50% -50%;
   transition: background-color 0.25s ease;
 }
@@ -114,7 +114,7 @@ const embedUrl = computed(
 }
 
 .player__poster:hover .player__play {
-  background: var(--c-salmon);
+  background: var(--c-accent);
 }
 
 .player__label {
@@ -124,6 +124,6 @@ const embedUrl = computed(
   z-index: 1;
   font-family: var(--font-display);
   font-size: clamp(1.25rem, 2.2vw, 1.75rem);
-  color: var(--c-pearl);
+  color: #fff;
 }
 </style>

@@ -123,7 +123,7 @@ li + li .event {
   font-family: var(--font-display);
   font-size: 3rem;
   line-height: 0.9;
-  color: var(--c-olive);
+  color: var(--c-tagline);
   font-variant-numeric: lining-nums;
 }
 

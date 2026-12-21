@@ -9,6 +9,7 @@ import AgendaSection from './components/AgendaSection.vue'
 import BookingSection from './components/BookingSection.vue'
 import JoinSection from './components/JoinSection.vue'
 import ContactSection from './components/ContactSection.vue'
+import PaletteSwitcher from './components/PaletteSwitcher.vue' // try-out only
 </script>
 
 <template>
@@ -25,4 +26,5 @@ import ContactSection from './components/ContactSection.vue'
     <JoinSection />
   </main>
   <ContactSection />
+  <PaletteSwitcher />
 </template>
