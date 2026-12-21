@@ -46,19 +46,21 @@ export const site = {
     title: ['Vocal Group', 'Utrecht'],
     // Alternatief: 'Liefde voor muziek. Gezongen in verbinding met elkaar en met jou.'
     lede: 'A capella. One wall of sound.',
-    primaryCta: { label: 'Bekijk de agenda', target: 'agenda' },
-    secondaryCta: { label: 'Boek ons', target: 'boeken' },
+    /** Drie knoppen op een rij; de eerste is de gevulde. */
+    ctas: [
+      { label: 'Kom luisteren', target: 'agenda' },
+      { label: 'Boek ons', target: 'boeken' },
+      { label: 'Zing met ons', target: 'meezingen' },
+    ],
     photoAlt: 'De zangers van Vocal Group Utrecht zingen samen op het podium, gekleed in rood en bordeaux.',
   },
 
   /**
    * Zoeken we een nieuwe zanger? Zet `open` op false als de plek vervuld is:
-   * de regel bovenaan de pagina verdwijnt en "Zing mee" toont de algemene tekst.
+   * "Zing mee" toont dan de algemene tekst.
    */
   vacancy: {
     open: true,
-    notice: 'Gezocht: lage bas',
-    noticeCta: 'Zing mee',
   },
 
   about: {
@@ -69,7 +71,7 @@ export const site = {
       'We zingen pop — van Rosalía en Muse tot Radiohead en Merol — in eigen arrangementen, met alle ruimte voor ieders creativiteit. Zingen doen we in verbinding: met elkaar én met het publiek.',
       'We zijn een divers gezelschap met één ding gemeen: muzikaliteit en plezier in zingen. Sommigen van ons werken in de muziek, bespelen een instrument of komen uit de dans- of theaterwereld. Een aantal schrijft zelf arrangementen.',
       // TODO: derde beroep toevoegen (was: machine learning engineer).
-      'We zijn tussen de 25 en 45 jaar en werken als muziekdocent, apotheker of wijkmanager — en alles daartussenin. Naast de repetities is er tijd voor borrels, repetitieweekenden, feestjes en karaoke.',
+      'We zijn tussen de 25 en 45 jaar en werken als muziekdocent, apotheker of wijkmanager — en alles daartussenin. Naast de repetities op woensdagavond is er tijd voor borrels, repetitieweekenden, feestjes en karaoke.',
     ],
   },
 
@@ -132,15 +134,15 @@ export const site = {
     /** Getoond zolang `vacancy.open` true is. */
     open: {
       title: 'Gezocht: een lage bas',
-      text: 'We hebben plek voor een nieuwe lage stem. Zing jij bas en lijkt het je wat om met ons mee te doen? We repeteren elke dinsdagavond. Stuur ons een mailtje — we horen graag van je.',
-      note: 'Andere stemsoort? Houd de socials in de gaten voor audities of open repetities!',
+      text: 'We hebben plek voor een nieuwe lage stem. Zing jij bas en lijkt het je wat om met ons mee te doen? We repeteren elke woensdagavond. Stuur ons een mailtje — we horen graag van je.',
+      note: 'Andere stemsoort? Houd de socials in de gaten voor audities!',
       cta: 'Meld je aan',
     },
     /** Getoond als `vacancy.open` false is. */
     closed: {
       title: 'Zin om mee te zingen?',
-      text: 'Op dit moment zijn alle plekken bezet. We repeteren elke dinsdagavond. Wil je horen wanneer er audities of open repetities zijn? Stuur ons een mailtje, dan houden we je op de hoogte.',
-      note: 'Houd ook onze socials in de gaten voor audities of open repetities!',
+      text: 'Op dit moment zijn alle plekken bezet. We repeteren elke woensdagavond. Wil je horen wanneer er audities zijn? Stuur ons een mailtje, dan houden we je op de hoogte.',
+      note: 'Houd ook onze socials in de gaten voor audities!',
       cta: 'Houd me op de hoogte',
     },
     mailSubject: 'Meezingen bij Vocal Group Utrecht',

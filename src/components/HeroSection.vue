@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { site } from '../content/site'
-import ArrowIcon from './ArrowIcon.vue'
 import hero900 from '../assets/images/stage-solo-900.webp'
 import hero1600 from '../assets/images/stage-solo-1600.webp'
 import hero2400 from '../assets/images/stage-solo-2400.webp'
@@ -20,11 +19,15 @@ const { hero } = site
       <div class="hero__row">
         <p class="hero__lede">{{ hero.lede }}</p>
         <div class="hero__actions">
-          <a class="btn" :href="`#${hero.primaryCta.target}`">
-            {{ hero.primaryCta.label }}
-            <ArrowIcon />
+          <a
+            v-for="(cta, index) in hero.ctas"
+            :key="cta.target"
+            class="btn"
+            :class="{ 'btn--outline': index > 0 }"
+            :href="`#${cta.target}`"
+          >
+            {{ cta.label }}
           </a>
-          <a class="text-link" :href="`#${hero.secondaryCta.target}`">{{ hero.secondaryCta.label }}</a>
         </div>
       </div>
 
@@ -71,11 +74,18 @@ const { hero } = site
   color: var(--c-tagline);
 }
 
+/* Three buttons: stacked on a phone, side by side from there on. */
 .hero__actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1rem 1.75rem;
+  display: grid;
+  gap: 0.625rem;
+}
+
+@media (min-width: 32rem) {
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
 }
 
 .hero__photo {

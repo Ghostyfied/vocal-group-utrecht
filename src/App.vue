@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import VacancyNotice from './components/VacancyNotice.vue'
 import SiteHeader from './components/SiteHeader.vue'
 import HeroSection from './components/HeroSection.vue'
 import AboutSection from './components/AboutSection.vue'
@@ -14,7 +13,6 @@ import PaletteSwitcher from './components/PaletteSwitcher.vue' // try-out only
 
 <template>
   <a class="skip-link" href="#inhoud">Naar de inhoud</a>
-  <VacancyNotice />
   <SiteHeader />
   <main id="inhoud">
     <HeroSection />

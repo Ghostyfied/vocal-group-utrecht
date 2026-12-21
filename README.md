@@ -25,7 +25,7 @@ npm run build
 All texts, links and agenda items live in one file: [`src/content/site.ts`](src/content/site.ts). The components only handle layout.
 
 - **Agenda** — add an entry to `agenda.items` with a `date` in `YYYY-MM-DD` form. Shows are sorted automatically and move to "Eerder" by themselves once the date has passed. Remove the entry marked `placeholder: true` when real dates are in.
-- **Vacancy** ("Gezocht: lage bas") — edit `vacancy.notice`, or set `vacancy.open` to `false` once the spot is filled: the notice bar at the top disappears and "Zing mee" switches to the general text in `join.closed`.
+- **Vacancy** ("Gezocht: een lage bas") — the text lives in `join.open`. Set `vacancy.open` to `false` once the spot is filled and "Zing mee" switches to the general text in `join.closed`.
 - **Video** — set `video.youtubeId` to the part after `youtu.be/` in the link. The player only connects to YouTube once the visitor presses play.
 - **Conductor portrait** — import an image and set `conductor.photo`; it then appears next to the text.
 - **Photos** — optimised WebP files in `src/assets/images/`, referenced from the section components.
@@ -40,7 +40,7 @@ Colours are defined by role (`--c-bg`, `--c-text`, `--c-panel`, …) at the top 
 | --- | --- | --- |
 | Pearl | `#F7F2E0` | page background |
 | Dark Pewter | `#3A3D3A` | text, buttons, the closing contact block |
-| Soft Sandstone | `#DAC2B2` | the "Zing mee" panel, notice bar, hairlines |
+| Soft Sandstone | `#DAC2B2` | the "Zing mee" panel, hairlines |
 | Salmon Pink | `#BF897F` | underlines, active menu item, closing heading |
 | Olive Slate | `#707B6D` | tagline, labels, dates |
 

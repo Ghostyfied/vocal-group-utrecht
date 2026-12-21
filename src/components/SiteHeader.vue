@@ -113,8 +113,7 @@ onBeforeUnmount(() => {
   border-bottom-color: var(--c-line);
 }
 
-/* While the menu is open the header covers the screen, so it must not be
-   offset by the notice bar above it. */
+/* While the menu is open the header covers the screen. */
 .header.is-open {
   position: fixed;
   inset: 0 0 auto;

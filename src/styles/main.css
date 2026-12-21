@@ -16,7 +16,7 @@
   --c-accent: #bf897f; /* Salmon Pink — underlines, active states */
   --c-tagline: #707b6d; /* Olive Slate — large accent text: tagline, dates */
 
-  --c-panel: #dac2b2; /* the "Zing mee" panel and the notice bar */
+  --c-panel: #dac2b2; /* the "Zing mee" panel */
   --c-panel-text: #3a3d3a;
 
   --c-btn-bg: #3a3d3a;
@@ -272,6 +272,22 @@ button {
 
 .btn:hover {
   background: var(--c-btn-hover);
+}
+
+/* Secondary button: outlined, fills on hover. */
+.btn--outline {
+  background: transparent;
+  color: var(--c-text);
+  box-shadow: inset 0 0 0 1.5px var(--c-text);
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.btn--outline:hover {
+  background: var(--c-btn-bg);
+  color: var(--c-btn-text);
+  box-shadow: none;
 }
 
 .btn .arrow,
